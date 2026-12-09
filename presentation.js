@@ -27,16 +27,16 @@ const filmCases = {
     cues: [["松手撤离", 0], ["接近把手", 5.08, "中断"]]
   },
   "shelf-deployment": {
-    title: "BOSS 柜架任务 · 我们的网络（反馈训练后）", speed: "归档影像 · 4 fps", scene: "BOSS 派生场景 · Panda 机械臂",
-    outcome: "完整通过", passed: true,
-    pair: "shelf-rule", source: "shelf:25 / composed",
-    cues: [["放白碗", 35], ["放锅", 34], ["开火", 36]]
+    title: "BOSS 柜架任务 · 我们的网络（反馈训练后）", speed: "2× 仿真回放", scene: "BOSS 派生场景 · Panda 机械臂",
+    outcome: "三项目标通过", passed: true,
+    pair: "shelf-rule", source: "shelf:26 / composed", timeScale: 2,
+    cues: [["放碗到柜顶", 0], ["开炉", 7.05], ["平底锅上架", 11.95]]
   },
   "shelf-rule": {
-    title: "BOSS 柜架任务 · 原有网络（第一阶段模型）", speed: "归档影像 · 4 fps", scene: "BOSS 派生场景 · Panda 机械臂",
-    outcome: "任务未完成", passed: false,
-    pair: "shelf-deployment", source: "shelf:25 / composed",
-    cues: [["放白碗", 35], ["开火", 36], ["开火", 36], ["开火", 36]]
+    title: "BOSS 柜架任务 · 原有网络（第一阶段模型）", speed: "2× 仿真回放", scene: "BOSS 派生场景 · Panda 机械臂",
+    outcome: "锅未上架", passed: false,
+    pair: "shelf-deployment", source: "shelf:26 / composed", timeScale: 2,
+    cues: [["放碗到柜顶", 0], ["再次放碗", 7.05], ["开炉", 7.10], ["再次开炉", 12.05]]
   }
 };
 
@@ -112,14 +112,14 @@ function syncCue() {
   markButtons("cue", active);
 }
 
-/** Fill the selected route's console with measured calls. Door timestamps also seek the recording. */
+/** Fill the selected route's console with measured calls. Each timestamp seeks the recording. */
 function renderTrace(entry) {
   const container = document.getElementById("film-chapters");
   container.replaceChildren();
   cueTimes = [];
   setText("trace-axis", entry.timeScale ? "仿真秒" : "技能 ID");
 
-  // Shelf camera samples have no precise skill-boundary timestamps, so those rows stay read-only.
+  // Measured call boundaries link the recorded simulation clock to the encoded video.
   entry.cues.forEach(([label, value, outcome], index) => {
     const row = document.createElement(entry.timeScale ? "button" : "div");
     row.className = "trace-row";
@@ -162,7 +162,7 @@ function renderComparison() {
   toggle.setAttribute("aria-pressed", String(compareOpen));
   toggle.textContent = compareOpen ? "返回单片" : "并排对照";
 
-  // Equal simulation-time rates are available for door trajectories; shelf samples keep their archival cadence.
+  // Use the same simulation clock for both sides during paired playback.
   player.defaultPlaybackRate = compareOpen && primary.timeScale ? 1 / primary.timeScale : 1;
   player.playbackRate = player.defaultPlaybackRate;
   const speed = compareOpen && primary.timeScale ? "1× 仿真时间" : primary.speed;
