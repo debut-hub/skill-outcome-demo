@@ -4,11 +4,6 @@
 .intro-hero h1 { margin: 0; max-width: 17em; font: 720 clamp(30px,3.2vw,49px)/1.08 Inter,Arial,sans-serif; letter-spacing: -.045em; color: var(--ink) }
 .intro-hero h1 span { display: block }
 .intro-hero p { margin: 16px 0 22px; color: var(--muted); max-width: 27em }
-.hero-actions { display: flex; gap: 10px; flex-wrap: wrap }
-.hero-actions a:hover { text-decoration: none }
-.hero-actions a { display: inline-flex; gap: 8px; align-items: center; padding: 8px 16px; font-weight: 600; text-decoration: none; border-radius: 5px }
-.paper-action { color: var(--ink); background: white; border: 1px solid var(--line) }
-.paper-action:hover { color: #1e3a8a; background: #eff6ff }
 .block-head { display: flex; align-items: baseline; gap: 12px; justify-content: space-between; margin-bottom: 18px }
 .home-heading { margin: 0; font-size: clamp(19px,1.65vw,25px); color: var(--ink) }
 .framework, .home-results { border-top: 1px solid var(--line); padding-top: clamp(17px,2vw,28px) }
