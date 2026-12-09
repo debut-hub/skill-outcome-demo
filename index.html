@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#162840">
+  <title>Skill-Outcome Learning · 机器人技能后果预测与选择</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="overview.css">
+  <script defer src="records.js"></script>
+  <script defer src="presentation.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<!-- The project mark and section icons share one local, scalable outline set. -->
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="arm" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 28h17l-2-4H6zM8 24l3-9m5 9-1-8m2-4 7-7-2-2-9 5m12-3 3 2m-2 0-1 4m4-3 1 3"/><circle cx="13" cy="12" r="4.5"/><circle cx="13" cy="12" r="1"/><circle cx="24" cy="4" r="2"/></g></symbol>
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v6h5M8 13h8M8 17h6"/></symbol>
+    <symbol id="branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 7.5v9m12-7c0 5-6 5-12 5"/></symbol>
+    <symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v17h18M6 15l4-5 4 2 6-8"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.5.1.7-.2.7-.5v-2c-2.9.6-3.5-1.2-3.5-1.2-.5-1.1-1.2-1.4-1.2-1.4-.9-.6.1-.6.1-.6 1 0 1.5 1 1.5 1 .9 1.5 2.3 1.1 3.1.8.1-.7.4-1.2.7-1.5-2.3-.3-4.7-1.1-4.7-5.2 0-1.2.4-2.1 1.1-2.9-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3 1.1a10.8 10.8 0 0 1 5.5 0c2.1-1.4 3-1.1 3-1.1.6 1.5.2 2.6.1 2.9.7.8 1.1 1.7 1.1 2.9 0 4.1-2.4 4.9-4.7 5.2.4.4.7 1 .7 2v2.9c0 .3.2.6.7.5A11.1 11.1 0 0 0 12 .9z"/></symbol>
+  </defs>
+</svg>
+<main id="main" tabindex="-1">
+  <!-- Introduce the research question and closed loop before showing measured outcomes. -->
+  <section id="home" class="chapter landing">
+    <div class="intro-hero">
+      <div><h1 lang="en"><span>Skill-Outcome Learning</span> <span>for Long-Horizon</span> <span>Robotic Manipulation</span></h1>
+        <p>预测候选技能的执行后果，根据目标进度和后续回报，选择下一步。</p>
+        <div class="hero-actions">
+          <a class="paper-action" lang="en" href="evidence/paper-en-first-page.pdf" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#paper"/></svg>paper</a>
+        </div>
+      </div>
+      <figure class="lock-demo">
+        <video id="lock-player" src="media/keypad.mp4" poster="media/keypad.jpg" muted playsinline preload="metadata" role="button" tabindex="0" aria-pressed="false" aria-label="食指输入密码、解锁并开门的仿真录像" title="单击播放或暂停"></video>
+        <!-- Starts align to the recorded frames after the last digit and at handle grasp. -->
+        <div class="lock-timeline" role="group" aria-label="密码锁录像分段进度">
+          <button type="button" data-start="0" aria-controls="lock-player"><span>01</span> 输入密码</button>
+          <button type="button" data-start="12.16" aria-controls="lock-player"><span>02</span> 确认解锁</button>
+          <button type="button" data-start="18.96" aria-controls="lock-player"><span>03</span> 抓住门把手开门</button>
+        </div>
+      </figure>
+    </div>
+    <section id="framework" class="framework" aria-labelledby="framework-heading">
+      <div class="block-head">
+        <h2 id="framework-heading" class="home-heading">方法框架</h2>
+      </div>
+      <figure class="framework-figure">
+        <button type="button" id="framework-image" aria-label="全屏查看方法框架图" aria-pressed="false">
+          <img src="media/method-framework.png" width="1774" height="827" alt="上图展示候选技能的后果预测、目标价值评分与执行反馈。下图展示从同一快照执行不同技能后，如何记录后继技能与整条路线的结果。">
+        </button>
+        <figcaption>（a）闭环技能选择与执行反馈　（b）从同一起点的执行分支学习</figcaption>
+      </figure>
+    </section>
+  </section>
+  <!-- The recorded comparison and its measured denominators form a linkable section in the reading flow. -->
+  <section id="highlights" class="chapter landing">
+    <h1 class="highlight-title">两套网络的任务执行对照</h1>
+    <div class="trial-switch" aria-label="选择对照任务">
+      <button data-trial="boss" aria-pressed="true">BOSS 操作任务</button>
+      <button data-trial="door" aria-pressed="false">门操作任务</button>
+    </div>
+    <div class="highlight-gallery">
+      <figure><video id="highlight-player" muted playsinline role="button" tabindex="0" aria-pressed="false" title="单击播放或暂停" preload="metadata" poster="media/boss-comparison.jpg" src="media/boss-comparison.mp4" aria-label="BOSS 操作任务 · 我们的网络与原有网络"></video>
+        <figcaption><span id="highlight-caption">同一起点 · 4 倍仿真时间</span>　·　点击画面暂停或继续</figcaption>
+      </figure>
+      <aside class="trial-notes">
+        <h2 id="trial-goal"></h2><p id="trial-condition"></p>
+        <h3>我们的网络 <span class="trial-pass">成功</span></h3><p id="trial-ours"></p>
+        <h3>原有网络 <span class="trial-fail">失败</span></h3><p id="trial-original"></p>
+        <div class="trial-actions"><button id="trial-end">查看两侧终态</button><button id="trial-start">从头对照</button></div>
+      </aside>
+    </div>
+    <section class="home-results"><div class="block-head"><h2 class="home-heading">完整任务通过数</h2></div>
+      <div id="overview-results" class="metric-grid"></div>
+    </section>
+  </section>
+  <!-- A single large replay prioritizes projection; comparison opens a second physical route. -->
+  <section id="film" class="chapter">
+    <div class="section-head opening"><h1>仿真执行对照</h1></div>
+    <div class="replay-toolbar">
+      <div class="film-selector" aria-label="选择场景和策略">
+        <span class="selector-name">门操作任务</span><button data-film="door-model">我们的网络</button><button data-film="door-reference">原有网络</button>
+        <span class="selector-name">BOSS 柜架任务</span><button data-film="shelf-deployment">我们的网络</button><button data-film="shelf-rule">原有网络</button>
+      </div>
+      <button id="compare-toggle" aria-pressed="false" type="button">并排对照</button>
+    </div>
+    <div class="replay-grid" id="replay-grid">
+      <div class="viewer">
+        <div class="viewer-top"><span class="file-icon" aria-hidden="true">▷</span><b id="film-file">door-model.mp4</b><span class="unit" id="film-speed"></span></div>
+        <div class="screen"><video id="player" muted playsinline role="button" tabindex="0" aria-pressed="false" title="单击播放或暂停" preload="metadata" poster="media/door-model.jpg" src="media/door-model.mp4" aria-label="所选策略的仿真录像">请使用支持 MP4 的浏览器。</video></div>
+        <div class="viewer-foot"><span id="film-scene"></span></div>
+      </div>
+      <aside class="trace-console" aria-label="所选录像的执行记录">
+        <div class="console-head"><b><span aria-hidden="true">›_</span> 执行日志</b><span>TRACE</span></div>
+        <div class="trace-id" id="trace-id"></div>
+        <div class="trace-columns"><span id="trace-axis">仿真时间</span><span>调用记录</span></div>
+        <div id="film-chapters" class="clip-cues" aria-label="本次执行的技能序列"></div>
+        <div class="trace-result"><span>整项验收</span><strong id="case-outcome" class="outcome"></strong></div>
+      </aside>
+      <div id="paired-viewer" class="viewer" hidden>
+        <div class="viewer-top"><span class="file-icon" aria-hidden="true">▷</span><b id="paired-file"></b><span class="unit" id="paired-speed"></span></div>
+        <div class="screen"><video id="paired-player" muted playsinline role="button" tabindex="0" aria-pressed="false" title="单击播放或暂停" preload="none" aria-label="同起点另一策略的仿真录像">请使用支持 MP4 的浏览器。</video></div>
+        <div class="viewer-foot"><span id="paired-title"></span></div>
+      </div>
+    </div>
+    <div id="paired-actions" hidden><button type="button" id="paired-play">两段从头播放</button><span id="paired-info"></span></div>
+    <p id="playback-message" role="status" hidden></p>
+  </section>
+</main>
+
+<!-- Provide an edge-to-edge view on browsers without element fullscreen support. -->
+<dialog id="framework-dialog" aria-label="方法框架图">
+  <button type="button" aria-label="关闭方法框架全屏图"><img src="media/method-framework.png" alt="闭环技能选择与执行分支学习"></button>
+</dialog>
+</body>
+</html>

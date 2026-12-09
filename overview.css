@@ -1,0 +1,99 @@
+/* The first two pages share the same reading width and use real frames from the recorded route. */
+.landing { width: min(calc(100% - 64px),1160px); margin: auto; padding: clamp(25px,3.6vw,55px) 0 40px }
+.intro-hero { display: grid; grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr); align-items: center; gap: clamp(20px,3vw,44px); padding-bottom: clamp(25px,3vw,48px) }
+.intro-hero h1 { margin: 0; max-width: 17em; font: 720 clamp(30px,3.2vw,49px)/1.08 Inter,Arial,sans-serif; letter-spacing: -.045em; color: var(--ink) }
+.intro-hero h1 span { display: block }
+.intro-hero p { margin: 16px 0 22px; color: var(--muted); max-width: 27em }
+.hero-actions { display: flex; gap: 10px; flex-wrap: wrap }
+.hero-actions a:hover { text-decoration: none }
+.hero-actions a { display: inline-flex; gap: 8px; align-items: center; padding: 8px 16px; font-weight: 600; text-decoration: none; border-radius: 5px }
+.paper-action { color: var(--ink); background: white; border: 1px solid var(--line) }
+.paper-action:hover { color: #1e3a8a; background: #eff6ff }
+.block-head { display: flex; align-items: baseline; gap: 12px; justify-content: space-between; margin-bottom: 18px }
+.home-heading { margin: 0; font-size: clamp(19px,1.65vw,25px); color: var(--ink) }
+.framework, .home-results { border-top: 1px solid var(--line); padding-top: clamp(17px,2vw,28px) }
+.framework .block-head { margin-bottom: clamp(20px, 2.5vw, 36px) }
+/* The diagram shares the surrounding column, with a white margin around the original image. */
+.framework-figure { margin: 0 }
+#framework-image { display: block; width: 100%; padding: clamp(12px, 2.4vw, 34px); border: 1px solid var(--line); border-radius: 0; background: white; cursor: zoom-in }
+#framework-image:fullscreen, #framework-dialog button { width: 100%; height: 100%; padding: 0; border: 0; background: white; cursor: zoom-out }
+#framework-image:fullscreen img, #framework-dialog img { display: block; width: 100%; height: 100%; border: 0; object-fit: contain }
+#framework-dialog { inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0 }
+.framework-figure img { display: block; width: 100%; height: auto }
+.framework-figure figcaption { margin-top: clamp(12px, 1.4vw, 20px); color: var(--muted); font-size: .91rem }
+
+/* Keep the chapter controls inside the film, clear of the fingertip and lock face. */
+.lock-demo { position: relative; margin: 0; min-width: 0; container-type: inline-size }
+.lock-demo video { height: auto; aspect-ratio: 640 / 412; border-radius: 9px; background: #162332 }
+.lock-timeline {
+  position: absolute; inset-inline: 4%; bottom: 4%; margin-inline: auto; max-width: 610px;
+  display: flex; align-items: stretch; gap: 6px; padding: 5px; border-radius: 20px;
+  background: rgb(12 20 33 / 75%); border: 1px solid rgb(255 255 255 / 32%);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.lock-timeline button {
+  position: relative; isolation: isolate; flex: var(--duration, 1) 1 0px; min-width: 0;
+  padding: 8px 0; border: 0; border-radius: 14px; color: #fff; background: rgb(255 255 255 / 8%);
+  font-size: clamp(12px, 2.2cqw, 15px); line-height: 1.3; font-weight: 600; touch-action: pan-y;
+  user-select: none; transition: transform .15s ease, background .15s ease;
+}
+.lock-timeline button span { font-size: .82em; font-variant-numeric: tabular-nums; color: #dceaff }
+.lock-timeline button[aria-current="step"] { background: rgb(255 255 255 / 22%) }
+.lock-timeline button::before {
+  content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit;
+  background: rgb(117 174 236 / 46%); clip-path: inset(0 var(--remaining, 100%) 0 0 round 14px);
+}
+.lock-timeline button::after {
+  content: attr(data-time); position: absolute; left: 50%; bottom: calc(100% + 8px);
+  transform: translateX(-50%); background: #172231; color: white; border-radius: 5px;
+  padding: 3px 7px; font: 12px/1.4 var(--mono); pointer-events: none; opacity: 0;
+}
+.lock-timeline button:focus-visible::after, .lock-timeline button[data-dragging]::after { opacity: 1 }
+@media (hover: hover) {
+  .lock-timeline button:hover { transform: translateY(-2px) }
+  .lock-timeline button:hover::after { opacity: 1 }
+}
+@container (max-width: 480px) {
+  .lock-timeline { inset-inline: 2%; bottom: 3%; padding: 4px }
+  .lock-timeline button span { display: block; margin-bottom: 2px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lock-timeline button { transition: none }
+}
+.trial-switch, .trial-actions { display: flex; flex-wrap: wrap; gap: 8px }
+.trial-switch { margin-bottom: 16px }
+.trial-switch [aria-pressed="true"] { background: var(--primary); color: white; border-color: var(--primary) }
+.trial-notes { border-left: 2px solid var(--line); padding-left: 18px }
+.trial-notes h2 { font-size: 1.25rem }
+.trial-notes h3 { font-size: 1rem; margin: 14px 0 2px }
+.trial-notes p { margin: 0; font-size: .95rem }
+.trial-pass, .trial-fail { display: inline-block; font-size: .84rem; padding: 0 6px; border-radius: 3px }
+.trial-pass { color: #14532d; background: #dcfce7 }
+.trial-fail { color: #7f1d1d; background: #fee2e2 }
+.trial-actions { margin: 16px 0 6px }
+
+/* Keep the synchronized pair large enough for projection in a classroom. */
+.highlight-title { font-size: clamp(26px,2.3vw,37px); margin: 0 0 14px }
+.highlight-gallery { display: grid; grid-template-columns: minmax(0,2.75fr) minmax(210px,1fr); gap: clamp(14px,2vw,30px); align-items: start }
+.highlight-gallery figure { margin: 0; min-width: 0 }
+.highlight-gallery video { display: block; width: 100%; height: auto; object-fit: contain; background: #141a22; border-radius: 8px }
+.highlight-gallery figcaption { font-size: .9rem; margin-top: 3px }
+.home-results { margin-top: 24px }
+.metric-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(16px,3vw,45px) }
+.metric-card { display: block; color: var(--ink); text-decoration: none; padding: 12px 16px; border: 1px solid var(--line); background: white; border-radius: 7px }
+.metric-card h3 { font-size: 1.05rem; margin: 0 0 9px }
+.metric-row + .metric-row { margin-top: 12px }
+.metric-row strong { color: #1e3a8a; font: 700 1.6rem/1.1 Inter,Arial,sans-serif; margin-right: 8px }
+.metric-row.baseline strong { color: #8c3709 }
+.metric-row small { color: var(--muted); font: .9rem var(--sans) }
+.metric-row .percent { float: right; color: var(--body); font: 550 .92rem/1.8 var(--mono) }
+.metric-row .bar-track { margin-top: 4px }
+@media (max-width: 760px) {
+  .landing { width: calc(100% - 32px); padding-top: 20px }
+  .intro-hero { grid-template-columns: 1fr; gap: 20px }
+  .intro-hero h1 { font-size: clamp(27px,4.8vw,36px) }
+  .highlight-gallery { grid-template-columns: 1fr }
+}
+@media (max-width: 550px) {
+  .intro-hero, .metric-grid { grid-template-columns: 1fr }
+}
