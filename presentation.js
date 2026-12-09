@@ -346,7 +346,7 @@ document.addEventListener("fullscreenchange", () => {
 
 const comparisonTrials = {
   boss: {
-    title: "BOSS 操作任务", goal: "把摩卡壶放上炉，再开炉",
+    title: "BOSS 桌面任务", goal: "把摩卡壶放上炉，再开炉",
     condition: "同一桌面起点，两套网络共用底层技能，最多调用四次。观察炉面上有没有壶。",
     ours: "部署反馈训练模型先放壶，再开炉。12.95 仿真秒时，两项目标均通过。",
     original: "第一阶段模型先开炉，随后三次放壶均超时。64.30 仿真秒时，壶仍在台面上。",
@@ -530,6 +530,7 @@ for (const name of ["timeupdate", "seeked"]) {
   lockPlayer.addEventListener(name, paintLockTimeline);
 }
 
-selectTrial("boss");
+// Initialize from the task selected in the markup so the first poster and playback agree.
+selectTrial(document.querySelector('[data-trial][aria-pressed="true"]').dataset.trial);
 renderOverviewResults();
 chooseFilm(filmName);
